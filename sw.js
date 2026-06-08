@@ -1,4 +1,4 @@
-const CACHE = 'eisenhower-v7';
+const CACHE = 'eisenhower-v9';
 const ASSETS = [
   '/Eisenhower_PWA/',
   '/Eisenhower_PWA/index.html',

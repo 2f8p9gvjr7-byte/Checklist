@@ -375,13 +375,14 @@ load();render();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/Eisenhower_PWA/sw.js")
+    navigator.serviceWorker.register("/Eisenhower_PWA/sw.js", {updateViaCache: 'none'})
       .then(reg => {
         reg.addEventListener("updatefound", () => {
           const newSW = reg.installing;
           newSW.addEventListener("statechange", () => {
             if (newSW.state === "installed" && navigator.serviceWorker.controller) {
               document.getElementById("update-banner").style.display = "block";
+              document.getElementById("update-banner").firstElementChild.style.display = "flex";
             }
           });
         });
