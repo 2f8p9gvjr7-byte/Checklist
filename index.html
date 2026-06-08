@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="F-HREJ CL">
+<meta name="theme-color" content="#0f1d35"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<title>Checklist F-HREJ</title>
+<style>
+:root {
+  --bg:#0f1d35;--pan:#16264a;--pan2:#1d3056;--bor:#2a3f6b;
+  --txt:#e8ecf3;--sub:#c5d3e3;--mut:#9aa8c2;
+  --amber:#f5a524;--green:#4ade80;--red:#f87171;
+  --blue:#60a5fa;--purple:#b87aff;--orange:#ff8a4d;--yellow:#ffd166;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Helvetica Neue',sans-serif;min-height:100vh;}
+#header{position:sticky;top:0;z-index:99;background:linear-gradient(180deg,#16264a 0%,#0f1d35 100%);border-bottom:2px solid var(--amber);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,0.3);}
+.logo-title{font-size:20px;font-weight:900;color:var(--amber);letter-spacing:3px;}
+.logo-sub{font-size:10px;color:var(--sub);letter-spacing:3px;text-transform:uppercase;font-weight:600;}
+#progress-text{font-size:15px;font-weight:800;}
+#btn-reset{background:var(--red);color:#fff;border:none;padding:10px 14px;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer;border-radius:5px;-webkit-appearance:none;box-shadow:0 2px 8px rgba(255,82,82,.3);}
+#btn-reset:active{opacity:.8;}
+#confirm-bar{display:none;background:#3a1010;border-bottom:2px solid var(--red);padding:14px;align-items:center;justify-content:space-between;gap:10px;}
+#confirm-bar.show{display:flex;}
+#confirm-bar span{font-size:14px;color:#ffd0d0;font-weight:700;}
+.cbtn{border:none;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;border-radius:5px;-webkit-appearance:none;}
+#btn-confirm{background:var(--red);color:#fff;}
+#btn-cancel{background:#5a5a5a;color:#fff;}
+#speeds-wrap{padding:12px 12px 0;}
+#speeds-toggle{background:var(--pan);border:1px solid var(--bor);border-left:4px solid var(--amber);padding:11px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-radius:4px;font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--amber);text-transform:uppercase;}
+#speeds-content{display:none;background:#1f2a44;border:1px solid var(--bor);border-top:none;border-radius:0 0 4px 4px;}
+#speeds-content.show{display:block;}
+.speed-row{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bor);}
+.speed-row:last-child{border-bottom:none;}
+.speed-name{font-size:13px;font-weight:600;color:var(--txt);flex:1;}
+.speed-value{font-size:14px;font-weight:800;color:var(--amber);margin-right:14px;min-width:90px;text-align:right;}
+.speed-flap{font-size:11px;font-weight:700;color:var(--sub);min-width:75px;text-align:right;}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;padding:14px 12px 10px;}
+.tab{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;background:var(--pan);border:1px solid var(--bor);border-top:3px solid transparent;color:var(--sub);cursor:pointer;border-radius:3px;-webkit-appearance:none;}
+.tab.active{color:var(--amber);border-top-color:var(--amber);background:#3a4868;}
+.tab.done{color:var(--green);border-top-color:var(--green);}
+.badge{font-size:10px;margin-left:5px;background:var(--bor);color:#fff;padding:2px 6px;border-radius:8px;font-weight:800;}
+.tab.active .badge{background:rgba(255,184,77,.2);color:var(--amber);}
+.tab.done .badge{background:rgba(61,255,138,.2);color:var(--green);}
+#section-wrap{padding:0 12px 80px;}
+.section-card{background:var(--pan);border:1px solid var(--bor);border-top:4px solid var(--amber);border-radius:4px;margin-bottom:4px;}
+.section-head{padding:14px;border-bottom:1px solid var(--bor);background:var(--pan2);}
+.section-head-row{display:flex;justify-content:space-between;align-items:center;}
+.section-title{font-size:17px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;}
+.section-count{font-size:13px;font-weight:800;}
+.section-count.done{color:var(--green);}
+.section-warn{margin-top:6px;font-size:12px;font-weight:700;color:var(--red);letter-spacing:1px;}
+.item{display:flex;align-items:center;padding:16px 14px;border-bottom:1px solid var(--bor);cursor:pointer;gap:12px;-webkit-user-select:none;user-select:none;}
+.item:last-of-type{border-bottom:none;}
+.item:active{background:rgba(255,184,77,.06);}
+.item.checked{background:rgba(61,255,138,.08);}
+.chk{width:30px;height:30px;flex-shrink:0;border:2.5px solid var(--mut);border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.item.checked .chk{border-color:var(--green);background:rgba(61,255,138,.2);}
+.chk svg{display:none;}
+.item.checked .chk svg{display:block;}
+.item-label{flex:1;font-size:16px;font-weight:700;color:var(--txt);}
+.item.checked .item-label{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(61,255,138,.5);}
+.item-action{font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--amber);background:rgba(255,184,77,.15);padding:4px 8px;border-radius:3px;flex-shrink:0;text-align:right;max-width:45%;}
+.item.checked .item-action{color:var(--mut);background:transparent;padding:0;}
+.complete-bar{display:none;padding:12px 14px;background:rgba(61,255,138,.15);border-top:1px solid var(--green);color:var(--green);font-size:13px;font-weight:800;letter-spacing:2px;text-align:center;text-transform:uppercase;}
+.complete-bar.show{display:block;}
+.footer{text-align:center;padding:20px 14px;font-size:11px;color:var(--mut);letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<div id="update-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#f5a524;color:#0a1628;padding:14px 16px;z-index:9999;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+  <span style="font-size:.85rem;font-weight:700;">🔄 Nouvelle version disponible !</span>
+  <button onclick="doUpdate()" style="background:#0a1628;color:#f5a524;border:none;border-radius:8px;padding:8px 16px;font-size:.82rem;font-weight:700;cursor:pointer;">Mettre à jour</button>
+  <button onclick="document.getElementById('update-banner').style.display='none'" style="background:none;border:none;color:rgba(10,22,40,0.6);font-size:1.1rem;cursor:pointer;">✕</button>
+</div>
+</div>
+
+<div id="header">
+  <div>
+    <div class="logo-title">F-HREJ</div>
+    <div class="logo-sub">DR400/160 · Checklist de vol</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span id="progress-text">0%</span>
+    <button id="btn-reset" onclick="askReset()">&#8635; Nouveau vol</button>
+  </div>
+</div>
+
+<div id="confirm-bar">
+  <span>Effacer ce vol ?</span>
+  <div style="display:flex;gap:8px">
+    <button class="cbtn" id="btn-cancel" onclick="cancelReset()">Annuler</button>
+    <button class="cbtn" id="btn-confirm" onclick="doReset()">&#10003; Effacer</button>
+  </div>
+</div>
+
+<div id="speeds-wrap">
+  <div id="speeds-toggle" onclick="toggleSpeeds()">
+    <span>&#9992;&#65038; Vitesses de référence</span>
+    <span id="speeds-arrow" style="font-size:14px;color:var(--sub)">&#9662;</span>
+  </div>
+  <div id="speeds-content"></div>
+</div>
+
+<div id="tabs"></div>
+<div id="section-wrap"></div>
+
+<div class="footer">📱 Installable sur iPhone · Stocké localement · Fonctionne hors-ligne</div>
+
+<script>
+"use strict";
+var SPEEDS=[["Vitesse décollage","55 Kt","Volets 15°"],["Montée initiale","70 Kt","Volets 15°"],["Montée normale","80 Kt","Volets 0"],["Croisière","2 600 trs/min","Volets 0"],["Approche","80 Kt","Volets 15°"],["Finale","70 Kt","Volets 60°"],["Plané","80 Kt","Volets 0"]];
+var PHASES=[
+  {id:"p0",title:"Avant mise en route",color:"#ffb84d",warn:null,items:[["Visite Pré-vol","EFFECTUÉE"],["Soute","FERMÉE"],["Perche de Remorquage","RETIRÉE"],["Cache PITOT","RETIRÉ"],["Sièges et Ceintures","RÉGLÉS"],["Freins","SERRÉS"],["Autonomie","VÉRIFIÉE"],["Volets","RENTRÉS"],["Essence","OUVERTE"],["Batterie","ON"],["Anti-Collision, Strobes","ON"],["Mélange","PLEIN RICHE"],["Pompe Électrique","ON"],["Injections","À LA DEMANDE"],["Magnétos","BOTH"],["Démarreur","START (30 sec max)"]]},
+  {id:"p1",title:"Après mise en route",color:"#ffb84d",warn:null,items:[["Pression d'huile","VÉRIFIÉE"],["Pompe Électrique","OFF"],["Pression Essence","VÉRIFIÉE"],["Alternateur","ON"],["Charge","VÉRIFIÉE"],["Master Avionique","ON"],["Altimètres","RÉGLÉS"],["Transpondeur","ALT"]]},
+  {id:"p2",title:"Essais moteur",color:"#ffc94d",warn:"T huile > 30°C",items:[["Freins","SERRÉS"],["Essence","OUVERTE, le + plein"],["Mélange","PLEIN RICHE"],["Paramètres Moteur","VÉRIFIÉS"],["Régime","1 800 trs/min"],["Essais Magnétos","EFFECTUÉS"],["Réchauf Carbu","TESTÉ"],["Ralenti","TESTÉ"]]},
+  {id:"p3",title:"Avant décollage",color:"#ff8a4d",warn:"T huile > 40°C",items:[["Sièges, Ceintures, Verrière","VERROUILLÉS"],["Commandes","LIBRES, dans le bon sens"],["Altimètres","RÉGLÉS"],["Mélange","PLEIN RICHE"],["Essence","OUVERTE, le + plein"],["Pompe Électrique","ON"],["Volets","15°"],["Compensateur","DÉCOLLAGE"]]},
+  {id:"p4",title:"Après atterrissage",color:"#5cb8ff",warn:null,items:[["Pompe Électrique","OFF"],["Réchauff Carbu","OFF"],["Volets","RENTRÉS"],["Compensateur","NEUTRE"]]},
+  {id:"p5",title:"Parking",color:"#b87aff",warn:null,items:[["Freins","SERRÉS"],["Phares","OFF"],["Master Avionique","OFF"],["Alternateur","OFF"],["Essai Coupure","EFFECTUÉ (moteur au RALENTI)"],["Mélange","ÉTOUFFOIR"],["Magnétos","OFF, clé retirée"],["Batterie","OFF"],["Volets","SORTIS"]]}
+];
+var STORE_KEY="fhrej-checklist-v1";
+var state={};
+var activeId=PHASES[0].id;
+function emptyState(){var s={};PHASES.forEach(function(p){s[p.id]=p.items.map(function(){return false;});});return s;}
+function loadState(){try{var raw=localStorage.getItem(STORE_KEY);if(raw){var parsed=JSON.parse(raw);var fresh=emptyState();PHASES.forEach(function(p){if(parsed.checked&&parsed.checked[p.id]&&parsed.checked[p.id].length===p.items.length){fresh[p.id]=parsed.checked[p.id];}});state=fresh;if(parsed.activeId){var found=PHASES.some(function(p){return p.id===parsed.activeId;});if(found)activeId=parsed.activeId;}return;}}catch(e){}state=emptyState();}
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify({checked:state,activeId:activeId}));}catch(e){}}
+function countDone(pid){var n=0;state[pid].forEach(function(v){if(v)n++;});return n;}
+function buildSpeeds(){var wrap=document.getElementById('speeds-content');wrap.innerHTML='';SPEEDS.forEach(function(s){var row=document.createElement('div');row.className='speed-row';row.innerHTML='<span class="speed-name">'+s[0]+'</span><span class="speed-value">'+s[1]+'</span><span class="speed-flap">'+s[2]+'</span>';wrap.appendChild(row);});}
+function buildTabs(){var wrap=document.getElementById('tabs');wrap.innerHTML='';PHASES.forEach(function(p){var done=countDone(p.id),total=p.items.length;var isAct=p.id===activeId,isDone=done===total;var btn=document.createElement('button');btn.className='tab'+(isAct?' active':'')+(isDone?' done':'');btn.innerHTML=p.title+'<span class="badge">'+done+'/'+total+'</span>';(function(id){btn.onclick=function(){switchTab(id);};})(p.id);wrap.appendChild(btn);});}
+function buildSections(){var wrap=document.getElementById('section-wrap');wrap.innerHTML='';PHASES.forEach(function(p){var done=countDone(p.id),total=p.items.length;var card=document.createElement('div');card.className='section-card';card.id='card-'+p.id;card.style.borderTopColor=p.color;card.style.display=(p.id===activeId)?'block':'none';var head=document.createElement('div');head.className='section-head';var headRow=document.createElement('div');headRow.className='section-head-row';var ttl=document.createElement('span');ttl.className='section-title';ttl.style.color=p.color;ttl.textContent=p.title;var cnt=document.createElement('span');cnt.id='count-'+p.id;cnt.className='section-count'+(done===total?' done':'');cnt.style.color=(done===total)?'var(--green)':'var(--txt)';cnt.textContent=done===total?'\u2713 COMPLET':done+' / '+total;headRow.appendChild(ttl);headRow.appendChild(cnt);head.appendChild(headRow);if(p.warn){var w=document.createElement('div');w.className='section-warn';w.textContent='\u26A0 '+p.warn;head.appendChild(w);}card.appendChild(head);p.items.forEach(function(item,i){var row=document.createElement('div');row.className='item'+(state[p.id][i]?' checked':'');row.id='item-'+p.id+'-'+i;row.innerHTML='<div class="chk"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><polyline points="2,7 5.5,11 12,3" stroke="#3dff8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="item-label">'+item[0]+'</span><span class="item-action">'+item[1]+'</span>';(function(pid,idx){row.onclick=function(){toggle(pid,idx);};})(p.id,i);card.appendChild(row);});var bar=document.createElement('div');bar.className='complete-bar'+(done===total?' show':'');bar.id='bar-'+p.id;bar.textContent='\u2713 SECTION VALID\u00C9E \u2014 CONTINUEZ';card.appendChild(bar);wrap.appendChild(card);});}
+function toggle(pid,i){state[pid][i]=!state[pid][i];var row=document.getElementById('item-'+pid+'-'+i);if(state[pid][i])row.classList.add('checked');else row.classList.remove('checked');var done=countDone(pid);var total=PHASES.find(function(p){return p.id===pid;}).items.length;var cnt=document.getElementById('count-'+pid);cnt.className='section-count'+(done===total?' done':'');cnt.style.color=(done===total)?'var(--green)':'var(--txt)';cnt.textContent=done===total?'\u2713 COMPLET':done+' / '+total;var bar=document.getElementById('bar-'+pid);if(done===total)bar.classList.add('show');else bar.classList.remove('show');buildTabs();updateProgress();saveState();}
+function switchTab(id){activeId=id;PHASES.forEach(function(p){document.getElementById('card-'+p.id).style.display=p.id===id?'block':'none';});buildTabs();saveState();}
+function askReset(){document.getElementById('confirm-bar').classList.add('show');}
+function cancelReset(){document.getElementById('confirm-bar').classList.remove('show');}
+function doReset(){document.getElementById('confirm-bar').classList.remove('show');state=emptyState();activeId=PHASES[0].id;buildTabs();buildSections();updateProgress();saveState();}
+function toggleSpeeds(){var c=document.getElementById('speeds-content');var a=document.getElementById('speeds-arrow');if(c.classList.contains('show')){c.classList.remove('show');a.innerHTML='\u25BE';}else{c.classList.add('show');a.innerHTML='\u25B4';}}
+function updateProgress(){var total=0,done=0;PHASES.forEach(function(p){total+=p.items.length;done+=countDone(p.id);});var pct=Math.round(done/total*100);var el=document.getElementById('progress-text');el.textContent=pct+'%';el.style.color=pct===100?'var(--green)':'var(--amber)';}
+loadState();buildSpeeds();buildTabs();buildSections();updateProgress();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/FHREJ-Checklist/sw.js")
+      .then(reg => {
+        reg.addEventListener("updatefound", () => {
+          const newSW = reg.installing;
+          newSW.addEventListener("statechange", () => {
+            if (newSW.state === "installed" && navigator.serviceWorker.controller) {
+              document.getElementById("update-banner").style.display = "block";
+            }
+          });
+        });
+      }).catch(e => console.warn("SW:", e));
+  });
+}
+function doUpdate() {
+  navigator.serviceWorker.getRegistration().then(reg => {
+    if (reg && reg.waiting) reg.waiting.postMessage("SKIP_WAITING");
+    window.location.reload();
+  });
+}
+</script>
+</body>
+</html>
