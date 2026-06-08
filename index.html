@@ -148,7 +148,7 @@ loadState();buildSpeeds();buildTabs();buildSections();updateProgress();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/FHREJ-Checklist/sw.js")
+    navigator.serviceWorker.register("/Checklist/sw.js")
       .then(reg => {
         reg.addEventListener("updatefound", () => {
           const newSW = reg.installing;

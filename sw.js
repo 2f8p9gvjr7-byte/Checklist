@@ -1,10 +1,10 @@
 const CACHE = 'fhrej-checklist-v1';
 const ASSETS = [
-  '/FHREJ-Checklist/',
-  '/FHREJ-Checklist/index.html',
-  '/FHREJ-Checklist/manifest.json',
-  '/FHREJ-Checklist/icon-192.png',
-  '/FHREJ-Checklist/icon-512.png'
+  '/Checklist/',
+  '/Checklist/index.html',
+  '/Checklist/manifest.json',
+  '/Checklist/icon-192.png',
+  '/Checklist/icon-512.png'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
         const clone = resp.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone));
         return resp;
-      }).catch(() => caches.match('/FHREJ-Checklist/index.html'));
+      }).catch(() => caches.match('/Checklist/index.html'));
     })
   );
 });
