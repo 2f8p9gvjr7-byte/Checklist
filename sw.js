@@ -1,10 +1,11 @@
-const CACHE = 'fhrej-checklist-v1';
+const CACHE = 'eisenhower-v7';
 const ASSETS = [
-  '/Checklist/',
-  '/Checklist/index.html',
-  '/Checklist/manifest.json',
-  '/Checklist/icon-192.png',
-  '/Checklist/icon-512.png'
+  '/Eisenhower_PWA/',
+  '/Eisenhower_PWA/index.html',
+  '/Eisenhower_PWA/manifest.json',
+  '/Eisenhower_PWA/icon-192.png',
+  '/Eisenhower_PWA/icon-512.png',
+  'https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -25,7 +26,7 @@ self.addEventListener('fetch', e => {
         const clone = resp.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone));
         return resp;
-      }).catch(() => caches.match('/Checklist/index.html'));
+      }).catch(() => caches.match('/Eisenhower_PWA/index.html'));
     })
   );
 });
